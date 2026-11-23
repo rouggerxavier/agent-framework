@@ -1,9 +1,12 @@
 from __future__ import annotations
 
+import json
+import subprocess
 import unittest
 
 from kernel.runtime.categories import load_categories
 from kernel.runtime.execution_modes import route_execution
+from kernel.runtime.prompt_hint import build_hint
 from tests.helpers import FRAMEWORK_ROOT, router_text
 
 ROUTER = FRAMEWORK_ROOT / "skills" / "agent-framework-router"
@@ -47,6 +50,33 @@ class RouterCategoryTests(unittest.TestCase):
     def test_specific_category_beats_generic_software_on_a_tie(self) -> None:
         decision = route_execution("Corrija o typo no titulo da pagina.")
         self.assertEqual("frontend", decision["category"])
+
+    def test_portuguese_fix_verbs_route_to_software(self) -> None:
+        for request in ("Corrige o erro no script.", "Conserta isso, quebrou."):
+            with self.subTest(request=request):
+                self.assertEqual("software", route_execution(request)["category"])
+
+    def test_reels_render_routes_to_video(self) -> None:
+        self.assertEqual("video", route_execution("Renderiza o reels.")["category"])
+
+    def test_prompt_hint_points_to_the_category_file(self) -> None:
+        hint = build_hint("Corrige o bug no script.")
+        self.assertIn("categories/02-software.md", hint)
+        self.assertIn("brainstorm-lab antes de superpowers:brainstorming", hint)
+
+    def test_prompt_hint_skips_slash_commands_and_empty_prompts(self) -> None:
+        self.assertIsNone(build_hint("/editar-video"))
+        self.assertIsNone(build_hint("   "))
+
+    def test_prompt_hint_hook_never_blocks(self) -> None:
+        script = FRAMEWORK_ROOT / "scripts" / "agent-framework-prompt-hint"
+        for stdin in ("not json", json.dumps({"prompt": "Corrige o bug."})):
+            with self.subTest(stdin=stdin):
+                result = subprocess.run(
+                    [str(script)], input=stdin, capture_output=True, text=True
+                )
+                self.assertEqual(0, result.returncode)
+        self.assertIn("software", result.stdout)
 
     def test_no_keyword_hit_leaves_the_category_empty(self) -> None:
         decision = route_execution("Ajuste o helper de datas.")

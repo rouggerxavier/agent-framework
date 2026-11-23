@@ -10,11 +10,21 @@
     "api\\b",
     "implement",
     "corrij",
+    "corrig",
+    "consert",
+    "erro",
+    "quebr",
+    "nao funciona",
+    "crash",
+    "script",
     "debug",
     "plano de",
     "brief",
     "repo novo",
-    "ideia"
+    "ideia",
+    "brainstorm",
+    "alternativas",
+    "como poderiamos"
   ],
   "required": []
 }

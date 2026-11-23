@@ -6,7 +6,14 @@
     "mp4\\b",
     "hyperframes",
     "remotion",
-    "legenda"
+    "legenda",
+    "reels?\\b",
+    "render",
+    "motion",
+    "takes?\\b",
+    "sfx\\b",
+    "trilha",
+    "corte"
   ],
   "required": []
 }

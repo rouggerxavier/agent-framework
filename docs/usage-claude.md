@@ -146,7 +146,9 @@ Inicializacao e validacao executavel:
 ## Dica
 
 Nova tarefa comum começa pelo `/agent-framework-router` e normalmente usa
-`standard`. O `install-claude.sh` registra um hook `SessionStart` em
-`~/.claude/settings.json` que lembra o agente disso a cada sessao
+`standard`. O `install-claude.sh` registra em `~/.claude/settings.json` dois
+hooks: `SessionStart` (lembrete por sessao) e `UserPromptSubmit`, que roda
+`scripts/agent-framework-prompt-hint` em todo prompt e injeta modo, categoria e
+pisos sem carregar a skill. Comandos `/...` sao pulados
 (`AGENT_FRAMEWORK_SKIP_HOOK=1` desliga; backup em `settings.json.agent-framework.bak`). Use `/framework-next` somente para retomar ou inicializar persistencia
 intencional.
