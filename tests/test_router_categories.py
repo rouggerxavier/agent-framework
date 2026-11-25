@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+import sys
 import unittest
 
 from kernel.runtime.categories import load_categories
@@ -58,6 +59,39 @@ class RouterCategoryTests(unittest.TestCase):
 
     def test_reels_render_routes_to_video(self) -> None:
         self.assertEqual("video", route_execution("Renderiza o reels.")["category"])
+
+    def test_copy_requests_route_to_marketing(self) -> None:
+        for request in (
+            "Escreve a copy do anúncio da ótica.",
+            "Avalia essa copy.",
+            "Cria o headline e o CTA da landing page.",
+            "Faz um carrossel sobre lente multifocal.",
+        ):
+            with self.subTest(request=request):
+                self.assertEqual("marketing", route_execution(request)["category"])
+        self.assertEqual("", route_execution("Copia o arquivo para a pasta.")["category"])
+
+    def test_copy_skills_are_reachable_from_crossing_categories(self) -> None:
+        # Ganchos de video caem em video e texto de pagina em frontend: as duas
+        # tabelas precisam levar a copy-montar.
+        self.assertEqual(
+            "video",
+            route_execution("Me dá 10 ganchos para um vídeo de 20 segundos.")["category"],
+        )
+        for name in ("11-marketing", "06-video", "05-frontend"):
+            with self.subTest(category=name):
+                text = (ROUTER / "categories" / f"{name}.md").read_text(encoding="utf-8")
+                self.assertIn("copy-montar", text)
+
+    def test_copy_checker_self_test_passes(self) -> None:
+        script = FRAMEWORK_ROOT / "skills" / "copy-avaliar" / "test_checar.py"
+        result = subprocess.run(
+            [sys.executable, "-B", str(script)],
+            cwd=script.parent,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
     def test_prompt_hint_points_to_the_category_file(self) -> None:
         hint = build_hint("Corrige o bug no script.")

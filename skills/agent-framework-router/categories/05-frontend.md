@@ -37,6 +37,7 @@ mesmo que o pedido nao cite UI. Os demais assets sao proporcionais.
 | Situacao | Skill | Apoio |
 |---|---|---|
 | Frontend obrigatorio (qualquer tarefa de UI) | apple-design, impeccable:impeccable, design-taste-frontend | — |
+| Escrever ou avaliar o texto da pagina (headline, CTA, copy de venda) | copy-montar | copy-avaliar, copywriting |
 | UI/UX | ui-ux-pro-max-audit | rubrics/ui-ux, workflows/frontend-refactor |
 | Refatorar frontend preservando contratos e rotas | frontend-refactor-contract-guardian | rubrics/ui-ux, workflows/frontend-refactor |
 | Polimento de UI, decisoes de componente e animacao | emil-design-eng | apple-design, ui-ux-pro-max-audit |

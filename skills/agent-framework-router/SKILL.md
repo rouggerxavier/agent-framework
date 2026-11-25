@@ -97,7 +97,7 @@ grave; reducao exige apenas `--reason`.
 | Infraestrutura e operacao | deploy, release, CI, migration, env/config, dependencia, logs, performance | `categories/08-infra.md` | — |
 | Orquestracao, estado e contexto | varios agentes, Maestri, worktrees, retomar trabalho, estado persistente, contexto cheio, handoff, escolher modelo para a tarefa | `categories/09-orquestracao.md` | — |
 | Git, PR e documentacao | commit, abrir PR, descricao de PR, decidir ou sincronizar documentacao | `categories/10-git-docs.md` | — |
-| Marketing e anuncios | Google Ads, campanha, trafego pago, CRM e audiencias | `categories/11-marketing.md` | — |
+| Marketing, anuncios e copy | Google Ads, campanha, trafego pago, CRM e audiencias; escrever ou avaliar copy, gancho, headline, CTA, oferta, carrossel | `categories/11-marketing.md` | — |
 | Manutencao do framework | instalar ou atualizar o framework, criar/auditar/procurar skill | `categories/12-framework.md` | — |
 
 Caminhos relativos a esta skill. Os arquivos sao a fonte unica: o cabecalho de
