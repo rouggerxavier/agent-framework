@@ -270,24 +270,20 @@ Tactical rules that serve these:
 - **Design interaction and visuals together.** "You shouldn't be able to tell where one ends and the other begins." Motion is not a layer added after the pixels.
 - **Test with real people in real context**, and review motion with fresh eyes — play it in slow motion / frame-by-frame to catch what's invisible at full speed.
 
-## Quick Reference
+## 18. Ajustes finos obrigatorios (toda tarefa de frontend)
 
-| Need | Technique | Concrete value |
-| --- | --- | --- |
-| Default UI spring | Critically damped, no overshoot | `damping 1.0`, `response 0.3–0.4` |
-| Momentum / flick spring | Under-damped, slight bounce | `damping ~0.8`, `response 0.3–0.4` |
-| Gesture → spring velocity | Hand off release velocity | `gestureVelocity / (target − current)` if normalized |
-| Flick landing point | Project momentum | `current + (v/1000)·d/(1−d)`, `d ≈ 0.998` |
-| Interrupt cleanly | Start from presentation (live) value | read the on-screen transform |
-| Avoid reversal "brick wall" | Carry velocity through re-target | spring that blends velocity |
-| Reversible transition | Mirror the easing curve | inverse cubic-bézier |
-| Decide reverse vs. commit | Use velocity **sign**, not position | at release |
-| 1:1 drag | Pointer Events + capture | respect the grab offset |
-| Feedback | On pointer-down, continuous | never only at the end |
-| Boundary | Rubber-band, don't hard-stop | progressive resistance |
-| Translucent chrome | `backdrop-filter` layer | content scrolls under |
-| Type tracking | Size-specific, never fixed | tighten large text (`-0.02em`), body near `0` |
-| Reduced motion | Cross-fade, not slide/spring | `@media (prefers-reduced-motion)` |
+Aplicar sempre que o elemento existir na tela. Revisar cada item antes de entregar.
+
+1. **Raio concentrico.** Borda interna nao repete a externa: `raio_interno = raio_externo - espacamento`. Ex: `border-radius: calc(48px - 18px)`.
+2. **Borda com transparencia.** Nada de cor fixa (`#e4e4e7`), que briga com o fundo. Use alfa: `border: 1px solid rgb(0 0 0 / 0.15)`; no escuro, `rgb(255 255 255 / 0.1)`.
+3. **Paletas em OKLCH.** HSL da brilho percebido desigual entre matizes. Use `oklch(70% ...)` no lugar de `hsl(...)` para manter o mesmo brilho.
+4. **Degrade em OKLCH.** Degrade que fica cinza no meio: interpole em OKLCH. `linear-gradient(90deg in oklch, cor1, cor2)`.
+5. **Icone no peso do texto.** Traco do icone acompanha o peso da fonte ao lado. Texto em negrito pede `svg { stroke-width: 2.6 }`.
+6. **Pontas com mascara.** Carrossel some nas beiradas, sem corte seco: `mask: linear-gradient(90deg, #0000, #000 15%, #000 85%, #0000)`.
+7. **Troca com desfoque.** Trocar um icone por outro (Copiar -> Copiado) com um pouco de blur na transicao: `.out { opacity: 0; filter: blur(4px) }`.
+8. **Profundidade no escuro.** Sombra quase nao aparece no modo escuro. Dê profundidade clareando a superficie: fundo `#141417`, menu/card `#202033` ou mais claro.
+9. **Altura dinamica.** No celular, `100vh` fica coberto pela barra do Safari. Use `height: 100dvh`.
+10. **Mistura multiply.** Foto de produto com fundo branco: `img { mix-blend-mode: multiply }` para o branco sumir no fundo. So funciona em fundo claro; no escuro, use PNG recortado.
 
 ## Objetivo
 Aplicar a skill de forma reutilizavel, seguindo o conteudo abaixo.

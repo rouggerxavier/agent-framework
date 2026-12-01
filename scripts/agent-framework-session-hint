@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# SessionStart hook: reminds the agent that the router exists. Text only.
+cat <<'TXT'
+agent-framework: o router roda sozinho a cada prompt (hook UserPromptSubmit) e
+injeta uma linha `agent-framework-router (auto, hook)` com modo, categoria e
+pisos. Siga essa linha sem invocar a skill `agent-framework-router` de novo;
+invoque-a so para flags (--fast/--critical) ou duvida de categoria.
+TXT
