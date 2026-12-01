@@ -92,7 +92,7 @@ grave; reducao exige apenas `--reason`.
 | Testes e verificacao | estrategia de testes, cobertura, "esta pronto?", QA do app rodando | `categories/03-testes.md` | — |
 | Revisao | revisar diff/PR, decidir profundidade de review | `categories/04-revisao.md` | — |
 | Design e frontend | componente, pagina, layout, estilo, animacao, gesto, acessibilidade, UI web ou mobile | `categories/05-frontend.md` | `apple-design`, `impeccable:impeccable`, `design-taste-frontend` |
-| Motion e video | video, MP4, HyperFrames, Remotion, animacao renderizada | `categories/06-video.md` | — |
+| Motion e video | video, MP4, HyperFrames, Remotion, animacao renderizada | `categories/06-video.md` | `motion-easing` |
 | Seguranca | vulnerabilidade, auth, segredo, dados pessoais, pen test | `categories/07-seguranca.md` | — |
 | Infraestrutura e operacao | deploy, release, CI, migration, env/config, dependencia, logs, performance | `categories/08-infra.md` | — |
 | Orquestracao, estado e contexto | varios agentes, Maestri, worktrees, retomar trabalho, estado persistente, contexto cheio, handoff, escolher modelo para a tarefa | `categories/09-orquestracao.md` | — |

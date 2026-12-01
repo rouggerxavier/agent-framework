@@ -6,10 +6,10 @@ description: Use para dirigir, implementar ou auditar video em motion (HyperFram
 # Motion Video Director
 
 ## Objetivo
-Garantir que todo video em motion siga tres regras juntas e obrigatorias:
-direcao de cena explicita, determinismo por numero do quadro e render quadro a
-quadro em navegador headless juntado com ffmpeg. Uma regra faltando = video nao
-pronto.
+Garantir que todo video em motion siga quatro regras juntas e obrigatorias:
+direcao de cena explicita, determinismo por numero do quadro, render quadro a
+quadro em navegador headless juntado com ffmpeg e curvas de easing
+(`motion-easing`). Uma regra faltando = video nao pronto.
 
 ## Quando usar
 - Ao criar, editar ou revisar video promocional, intro, logo animation, explainer ou reel feito em codigo.
@@ -29,6 +29,8 @@ pronto.
 2. **Determinismo.** A animacao e funcao pura do quadro: `estado = f(frame)` (HyperFrames: timeline GSAP/CSS/WAAPI pausada e seekada pelo adapter; Remotion: `useCurrentFrame()`/`interpolate`/`spring`). Proibido relogio (`Date.now`, `new Date()`, `performance.now`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `useFrame` do R3F, CSS `animation`/`transition`/`@keyframes` que corre sozinha, fora de um adapter seekable) e aleatorio sem semente (`Math.random`); use `random(seed)` do Remotion ou PRNG com semente fixa. Fontes e assets carregam antes do quadro (`delayRender`).
 3. **Render.** MP4 a **60 FPS**, gerado fotografando cada quadro no navegador headless (avanca o quadro → captura) e juntando com ffmpeg. Nunca gravar a tela (`avfoundation`, `x11grab`, `gdigrab`, `recordVideo` do Playwright, gravador do SO).
 
+4. **Curvas.** Entrada ease-out, saida ease-in, interface com mola de overshoot leve (<= 8%), nada linear fora de movimento continuo; anchor point escolhido e motion blur em deslocamento rapido (`motion-easing`).
+
 ## Workflow
 1. Escreva a ficha da cena (template no rubric) antes de codar; sem ficha, pare.
 2. Implemente com tempo centralizado (uma fonte de `FPS`, duracoes e offsets) e tudo derivado do quadro.
@@ -41,9 +43,10 @@ pronto.
 - Ficha de cada cena (segundos, resolucao, FPS, tipografia, transicao, 3D, camera).
 - Tabela regra × evidencia `arquivo:linha` × segue/nao segue, preenchida com `../../rubrics/motion-video.md`.
 - Saida do grep de determinismo, hashes do teste de quadro repetido e saida do `ffprobe` do MP4.
+- Tabela de curvas e saida do grep de linear do `motion-easing`.
 
 ## Criterios de aceite
-- As 3 regras tem evidencia; nenhuma fica "nao verificado".
+- As 4 regras tem evidencia; nenhuma fica "nao verificado".
 - Grep de determinismo vazio no codigo da cena (ou excecao justificada fora do codigo da cena).
 - `ffprobe` mostra 60 fps, a resolucao e a duracao da ficha.
 - Nenhum comando de gravacao de tela no pipeline.
@@ -54,5 +57,5 @@ pronto.
 - Remotion (terceiros, so referenciar): `remotion-motion-graphics`, `remotion-markup`, `remotion-render`
 
 ## Exemplos de uso
-- Codex: `$motion-video-director Audite o video em motion/ contra as 3 regras.`
+- Codex: `$motion-video-director Audite o video em motion/ contra as 4 regras.`
 - Claude Code: `/motion-video-director Dirija a cena de abertura de 4 s em 1920x1080 a 60 FPS.`

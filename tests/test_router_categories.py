@@ -60,6 +60,11 @@ class RouterCategoryTests(unittest.TestCase):
     def test_reels_render_routes_to_video(self) -> None:
         self.assertEqual("video", route_execution("Renderiza o reels.")["category"])
 
+    def test_video_request_returns_the_easing_floor(self) -> None:
+        decision = route_execution("Ajusta o easing da entrada do texto.")
+        self.assertEqual("video", decision["category"])
+        self.assertIn("skills/motion-easing/SKILL.md", decision["assets_selected"])
+
     def test_copy_requests_route_to_marketing(self) -> None:
         for request in (
             "Escreve a copy do anúncio da ótica.",

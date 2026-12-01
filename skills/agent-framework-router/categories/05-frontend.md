@@ -34,6 +34,10 @@ Instrucao obrigatoria: qualquer tarefa que toque frontend inclui **sempre**
 `apple-design`, `impeccable:impeccable` e `design-taste-frontend`, em qualquer modo e fora do limite de 4,
 mesmo que o pedido nao cite UI. Os demais assets sao proporcionais.
 
+Piso de acabamento: os 10 ajustes finos da secao 18 de `apple-design` (raio
+concentrico, borda com alfa, OKLCH, peso do icone, mascara, blur na troca,
+profundidade no escuro, `100dvh`, `multiply`) valem em toda entrega de frontend.
+
 | Situacao | Skill | Apoio |
 |---|---|---|
 | Frontend obrigatorio (qualquer tarefa de UI) | apple-design, impeccable:impeccable, design-taste-frontend | — |
@@ -41,6 +45,7 @@ mesmo que o pedido nao cite UI. Os demais assets sao proporcionais.
 | UI/UX | ui-ux-pro-max-audit | rubrics/ui-ux, workflows/frontend-refactor |
 | Refatorar frontend preservando contratos e rotas | frontend-refactor-contract-guardian | rubrics/ui-ux, workflows/frontend-refactor |
 | Polimento de UI, decisoes de componente e animacao | emil-design-eng | apple-design, ui-ux-pro-max-audit |
+| Curva de entrada, saida e interface (ease-out, ease-in, mola leve; nada linear) | motion-easing | apple-design, emil-design-eng |
 | Criar animacao do zero na web | animate | animation-performance, emil-design-eng |
 | Animacao em React Native / Expo | animate-expo | animation-performance |
 | Animacao web fora do frame budget (jank, will-change) | animation-performance | animate |
