@@ -98,6 +98,34 @@ class RouterCategoryTests(unittest.TestCase):
         )
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)
 
+    def test_supabase_and_plugin_requests_route_by_keyword(self) -> None:
+        for request, category in (
+            ("Cria uma policy de RLS no supabase.", "infra"),
+            ("Tem query lenta no postgres.", "infra"),
+            ("Atualiza o plugin caveman.", "framework"),
+            ("Arruma os meus hooks.", "framework"),
+        ):
+            with self.subTest(request=request):
+                self.assertEqual(category, route_execution(request)["category"])
+        # Hook de React nao e manutencao do framework.
+        self.assertNotEqual(
+            "framework", route_execution("Cria um hook useAuth.")["category"]
+        )
+
+    def test_external_skills_are_listed_in_their_categories(self) -> None:
+        for skill, files in {
+            "| supabase |": ("08-infra", "07-seguranca"),
+            "| supabase-postgres-best-practices |": ("08-infra",),
+            "| ads |": ("11-marketing",),
+            "| vercel-react-best-practices |": ("05-frontend", "08-infra"),
+        }.items():
+            for name in files:
+                with self.subTest(skill=skill, category=name):
+                    text = (ROUTER / "categories" / f"{name}.md").read_text(
+                        encoding="utf-8"
+                    )
+                    self.assertIn(skill, text)
+
     def test_prompt_hint_points_to_the_category_file(self) -> None:
         hint = build_hint("Corrige o bug no script.")
         self.assertIn("categories/02-software.md", hint)
