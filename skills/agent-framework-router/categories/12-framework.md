@@ -4,7 +4,10 @@
   "keywords": [
     "agent-framework",
     "skills?\\b",
-    "instalar o framework"
+    "instalar o framework",
+    "plugins?\\b",
+    "meus hooks\\b",
+    "hooks? do (?:claude|codex|framework)\\b"
   ],
   "required": []
 }

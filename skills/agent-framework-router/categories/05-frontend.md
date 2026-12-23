@@ -53,6 +53,7 @@ profundidade no escuro, `100dvh`, `multiply`) valem em toda entrega de frontend.
 | Auditar motion de codebase e gerar plano | improve-animations | review-animations, find-animation-opportunities |
 | Achar onde animar (somente leitura) | find-animation-opportunities | animate |
 | Nomear um efeito de motion (glossario) | animation-vocabulary | — |
+| Performance de React / Next.js (waterfall, bundle, re-render) | vercel-react-best-practices | performance-budget-auditor |
 | Toasts com Sonner | ask-sonner | — |
 | Testar UI com dados extremos | break-ui | ui-ux-pro-max-audit |
 | Acessibilidade (teclado, foco, contraste, leitor de tela) | frontend-a11y | ui-ux-pro-max-audit |
